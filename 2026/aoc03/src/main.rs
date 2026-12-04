@@ -19,9 +19,32 @@ fn part1(input: &str) -> usize {
     total
 }
 
+fn part2(input: &str) -> usize {
+    let board: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
+    let (max_y, max_x) = (board.len(), board[0].len());
+    let mut total = 0;
+    for y in 0..max_y {
+        for x in 0..max_x {
+            for l in 1..(max_x - x).min(max_y - y) {
+                for shift in 0..l {
+                    if board[y][x + shift] == '#'
+                        && board[y + shift][x + l] == '#'
+                        && board[y + l][x + l - shift] == '#'
+                        && board[y + l - shift][x] == '#'
+                    {
+                        total += 1;
+                    }
+                }
+            }
+        }
+    }
+    total
+}
+
 fn main() {
     let input = read_to_string("input.txt").expect("input to exist");
-    println!("{}", part1(&input))
+    println!("{}", part1(&input));
+    println!("{}", part2(&input));
 }
 
 #[cfg(test)]
@@ -99,6 +122,77 @@ mod tests {
 ..##.",
         ] {
             assert_eq!(2, part1(b))
+        }
+    }
+
+    #[test]
+    fn test_part2() {
+        assert_eq!(
+            196,
+            part2(
+                "#######
+#######
+#######
+#######
+#######
+#######
+#######"
+            )
+        );
+        assert_eq!(
+            5,
+            part2(
+                "#.###
+.##.#
+##.##
+.#.#.
+.##.#"
+            )
+        );
+        for b in [
+            "#...#
+.....
+.....
+.....
+#...#",
+            ".#...
+....#
+.....
+#....
+...#.",
+            "..#..
+.....
+#...#
+.....
+..#..",
+            "....#..
+.......
+#......
+.......
+......#
+.......
+..#....",
+        ] {
+            assert_eq!(1, part2(b));
+        }
+
+        for b in [
+            "#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#",
+            "..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..",
+        ] {
+            assert_eq!(6, part2(b))
         }
     }
 }
