@@ -12,8 +12,11 @@ fn part1(input: &str) -> usize {
             if board[y][x] != '#' {
                 continue;
             }
-            for l in 1..(max_x - x).min(max_y - y) {
-                if board[y + l][x + l] == '#' && board[y + l][x] == '#' && board[y][x + l] == '#' {
+            for side_length in 1..(max_x - x).min(max_y - y) {
+                if board[y + side_length][x + side_length] == '#'
+                    && board[y + side_length][x] == '#'
+                    && board[y][x + side_length] == '#'
+                {
                     total += 1;
                 }
             }
@@ -31,12 +34,12 @@ fn part2(input: &str) -> usize {
     let mut total = 0;
     for y in 0..max_y {
         for x in 0..max_x {
-            for l in 1..(max_x - x).min(max_y - y) {
-                for shift in 0..l {
+            for side_length in 1..(max_x - x).min(max_y - y) {
+                for shift in 0..side_length {
                     if board[y][x + shift] == '#'
-                        && board[y + shift][x + l] == '#'
-                        && board[y + l][x + l - shift] == '#'
-                        && board[y + l - shift][x] == '#'
+                        && board[y + shift][x + side_length] == '#'
+                        && board[y + side_length][x + side_length - shift] == '#'
+                        && board[y + side_length - shift][x] == '#'
                     {
                         total += 1;
                     }
